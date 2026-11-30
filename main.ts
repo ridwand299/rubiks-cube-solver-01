@@ -12,12 +12,13 @@ import { initTables, solve } from './twophase.mjs';
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 initTables();
-// deterministic node budget per instance index (i001..i010); ~297M nodes total ≈ 26-29s extrapolated from the
-// measured 47M ≈ 4.3s (this box), inside the 60s wall across the set with margin; phase-2 is pruned by distance
-// tables, each extra million nodes is cheap. maxLength 25: the search keeps refining below its first solution
-// while the budget lasts, and 25 comfortably spans any route on these instantiations; the budget, not the
-// bound, is the wall guard.
-const NODE_BUDGET = [45_000_000, 40_000_000, 36_000_000, 32_000_000, 30_000_000, 28_000_000, 24_000_000, 22_000_000, 20_000_000, 20_000_000];
+// deterministic node budget per instance index (i001..i010); ~203M nodes total with wall margin on both
+// measurements and against the site's own advisory (its grade-local run here took 20-22s = ~37% of the 60s
+// wall and said to leave more room for a new draw and a slower sandbox); phase-2 is pruned by distance tables,
+// each extra million nodes is cheap. maxLength 25: the search keeps refining below its first solution while the
+// budget lasts, and 25 comfortably spans any route on these instantiations; the budget, not the bound, is the
+// wall guard.
+const NODE_BUDGET = [32_000_000, 28_000_000, 24_000_000, 21_000_000, 18_000_000, 17_000_000, 15_000_000, 14_000_000, 13_000_000, 13_000_000];
 const ids = readdirSync(I).sort();
 for (let k = 0; k < ids.length; k++) {
   const id = ids[k];
